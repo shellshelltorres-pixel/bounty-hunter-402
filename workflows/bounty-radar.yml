@@ -1,0 +1,43 @@
+name: Bounty Radar 402
+
+on:
+  schedule:
+    - cron: "15 */4 * * *"
+  workflow_dispatch:
+    inputs:
+      chain:
+        description: Filtro de rede (all, base, solana)
+        required: false
+        default: all
+        type: choice
+        options:
+          - all
+          - base
+          - solana
+
+permissions:
+  contents: read
+
+jobs:
+  radar-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Run zero-upfront bounty radar
+        run: |
+          node src/cli.mjs scan --chain "${{ inputs.chain || 'all' }}" --format md --out output/REPORT.md
+          cat output/REPORT.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload radar report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bounty-radar-report
+          path: output/REPORT.md
+          retention-days: 7

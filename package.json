@@ -1,0 +1,19 @@
+{
+  "name": "bounty-hunter-402",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Zero-upfront, no-KYC autonomous AI bounty radar, filter, security auditor, and transcript exporter paying USDC on Base and Solana.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "scan": "node src/cli.mjs scan",
+    "scan:base": "node src/cli.mjs scan --chain base",
+    "scan:solana": "node src/cli.mjs scan --chain solana",
+    "audit": "node src/cli.mjs audit",
+    "export-transcript": "node src/cli.mjs export-transcript",
+    "wallet:init-solana": "node src/cli.mjs wallet-init-solana",
+    "test": "node --test tests/*.test.mjs"
+  }
+}
